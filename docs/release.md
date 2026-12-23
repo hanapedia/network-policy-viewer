@@ -16,7 +16,7 @@ not used to decide anything, so do not push it by hand.
 1. Write the new version (`X.Y.Z`, without "v") to `TAG` in a pull request.
 2. Merge the pull request.
 
-When the change reaches `main`, the [release workflow](../.github/workflows/release.yaml) first checks with
+When the change reaches `main`, the [release workflow](../.github/workflows/release-image.yaml) first checks with
 [hack/release-check](../hack/release-check/main.go) whether `ghcr.io/cybozu-go/cilium-agent-proxy:<TAG>` is
 already published, and releases only if it is not, so a published image tag is never pushed again. If the
 check cannot tell, the workflow fails. The release builds and pushes the cilium-agent-proxy image, signs it
@@ -30,7 +30,7 @@ You can check the signature of an image with:
 
 ```console
 $ cosign verify ghcr.io/cybozu-go/cilium-agent-proxy:$VERSION \
-    --certificate-identity https://github.com/cybozu-go/network-policy-viewer/.github/workflows/release.yaml@refs/heads/main \
+    --certificate-identity https://github.com/cybozu-go/network-policy-viewer/.github/workflows/release-image.yaml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -40,7 +40,7 @@ The `npv` tarball of a release is signed by the same workflow. Download it and i
 ```console
 $ cosign verify-blob npv_v${VERSION}_amd64.tar.gz \
     --bundle npv_v${VERSION}_amd64.tar.gz.sigstore.json \
-    --certificate-identity https://github.com/cybozu-go/network-policy-viewer/.github/workflows/release.yaml@refs/heads/main \
+    --certificate-identity https://github.com/cybozu-go/network-policy-viewer/.github/workflows/release-image.yaml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

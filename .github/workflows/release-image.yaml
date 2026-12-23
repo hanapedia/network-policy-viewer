@@ -21,7 +21,7 @@ defaults:
     shell: bash # -eo pipefail
 env:
   IMAGE: ghcr.io/hanapedia/cilium-agent-proxy
-  CERTIFICATE_IDENTITY: https://github.com/hanapedia/network-policy-viewer/.github/workflows/release.yaml@refs/heads/main
+  CERTIFICATE_IDENTITY: https://github.com/hanapedia/network-policy-viewer/.github/workflows/release-image.yaml@refs/heads/main
 jobs:
   check:
     name: Check whether to release
